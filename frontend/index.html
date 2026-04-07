@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReflectAI - Code Review</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Reflect<span class="gradient-text">AI</span></h1>
+            <p>Self-Reflecting Python Code Review Agent</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Side: Input -->
+            <section class="glass-panel input-section">
+                <div class="panel-header">
+                    <h2>Source Code</h2>
+                    <span class="badge">Python</span>
+                </div>
+                <!-- Default snippet to show functionality -->
+                <textarea id="code-input" placeholder="Paste your Python code here...">
+def calculate_area(radius):
+  pi = 3.14
+  return pi * radius * radius
+
+def greet_user(name)
+  print(f"Hello {name}")
+
+result = CalculateArea(5)
+print(result)
+                </textarea>
+                <button id="analyze-btn" class="primary-btn">
+                    <span class="btn-text">Analyze Code</span>
+                    <div class="loader-spinner"></div>
+                </button>
+            </section>
+
+            <!-- Right Side: Results -->
+            <section class="glass-panel results-section">
+                <div class="phases">
+                    <div class="phase" id="phase-ast">
+                        <div class="phase-icon">1</div>
+                        <div class="phase-text">AST Analysis</div>
+                    </div>
+                    <div class="phase" id="phase-initial">
+                        <div class="phase-icon">2</div>
+                        <div class="phase-text">Initial Review</div>
+                    </div>
+                    <div class="phase" id="phase-reflect">
+                        <div class="phase-icon">3</div>
+                        <div class="phase-text">AI Reflection</div>
+                    </div>
+                </div>
+
+                <div class="result-content" id="result-content">
+                    <div class="placeholder-state">
+                        <svg class="placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <p>Submit code to start the multi-stage review process.</p>
+                        <p style="font-size: 0.8rem; margin-top: 8px;">Analysis may take 10-15 seconds.</p>
+                    </div>
+                    
+                    <div id="ast-container" class="output-container hidden">
+                        <h3>AST Findings</h3>
+                        <ul id="ast-list"></ul>
+                    </div>
+                    
+                    <div id="initial-container" class="output-container hidden">
+                        <h3>Initial AI Review</h3>
+                        <div id="initial-markdown" class="markdown-body"></div>
+                    </div>
+                    
+                    <div id="refine-container" class="output-container hidden">
+                        <h3>Final Reflected Review <span class="badge success">Improved</span></h3>
+                        <div id="refine-markdown" class="markdown-body"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
